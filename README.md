@@ -6,7 +6,7 @@ An unsupervised Machine Learning platform designed to detect anomalous insider t
 
 ## Features & Architecture
 
-* **High-Speed Log Generator**: A simulated data ingestion layer mimicking a SIEM, producing live events across 4 subsystems (Auth Service, Database, File Server, Admin Panel).
+* **High-Speed Live Ingestion**: Monitors genuine host machine data streams (via `psutil`) for network I/O and process footprint, overlaid with a 5% synthetic attack pattern to demonstrate live ML flag behaviors natively.
 * **Machine Learning Pipeline (FastAPI / Scikit-Learn)**:
   * Uses an **Isolation Forest** to identify novel outliers in multivariate numeric boundaries (bytes, time, access counts).
   * Uses **DBSCAN** spatial clustering to cross-validate density-based anomalies.
@@ -17,7 +17,7 @@ An unsupervised Machine Learning platform designed to detect anomalous insider t
   * Access Spikes (Rate Limiting)
   * Privilege Escalation
   * Authentication Bursts (Brute Force)
-* **AI Architect Explainer**: Simulates advanced AI reasoning, parsing the anomaly metrics securely and generating SOC-ready natural language incident summaries.
+* **Live LLM Architect Explainer**: Configurable React UI to natively inject API keys and stream real generative reasoning synchronously from models like OpenAI `gpt-4o`, Anthropic `claude-3`, and Google `gemini-2.5`, compiling raw numerical metrics into natural language SOC incident summaries.
 * **SIEM / CEF Export**: Native local exporter generating universally-compatible Common Event Format strings specifically meant for Splunk or QRadar integrations.
 * **Live React Dashboard**: A modern, responsive interface built with Vite, React, and Tailwind CSS v4 logging real-time anomaly alerts via WebSockets.
 
@@ -46,3 +46,11 @@ npm install
 npm run dev
 ```
 *Open your browser to the local Vite URL (typically `http://localhost:5173`) to view the live dashboard and threat feed.*
+
+## Project Roadmap Built
+
+- [x] **Phase 1**: Simulated Log Data & Feature Engineering Architecture
+- [x] **Phase 2**: Unsupervised Baseline Model Tuning (Isolation Forest + DBSCAN) & Local Architect Base Implementation
+- [x] **Phase 3**: Local SIEM Integration bridging into Splunk/QRadar `inputs.conf` setups with dynamically mapped raw `cef_alerts.log` formatting.
+- [x] **Phase 4**: Direct Live Ingestion binding to active host network metrics and internal systems (`psutil` environment telemetry).
+- [x] **Phase 5**: Connect the React Frontend to OpenAI/Gemini/Anthropic endpoints dynamically via `SettingsModal` for streaming real threat intelligence summaries natively.
