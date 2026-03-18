@@ -1,0 +1,19 @@
+# Example Logstash pipeline for PRISM_EDGE CEF logs
+input {
+  file {
+    path => "/path/to/PRISM_EDGE/backend/cef_alerts.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+  }
+}
+
+filter {
+  # Optionally parse the CEF structure here
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://localhost:9200"]
+    index => "prism-edge-alerts-%{+YYYY.MM.dd}"
+  }
+}

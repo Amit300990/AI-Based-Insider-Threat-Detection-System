@@ -1,0 +1,5 @@
+# Copy this to your Splunk Universal Forwarder local/inputs.conf
+[monitor:///path/to/PRISM_EDGE/backend/cef_alerts.log]
+disabled = false
+index = security
+sourcetype = cef
