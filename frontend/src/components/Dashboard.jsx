@@ -1,20 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
 import AlertFeed from './AlertFeed';
-import { Activity, Shield, Database, Lock, Users } from 'lucide-react';
+import SettingsModal from './SettingsModal';
+import { Activity, Shield, Database, Lock, Users, Settings } from 'lucide-react';
 
 export default function Dashboard() {
+  const [showSettings, setShowSettings] = useState(false);
   return (
     <div className="min-h-screen bg-slate-900 text-slate-50 p-6 font-sans">
-      <header className="mb-8 border-b border-slate-800 pb-6">
-        <div className="flex items-center space-x-3 mb-2">
-          <Shield className="h-8 w-8 text-indigo-500" />
-          <h1 className="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
-            PRISM·EDGE
-          </h1>
+      <header className="mb-8 border-b border-slate-800 pb-6 flex justify-between items-start">
+        <div>
+          <div className="flex items-center space-x-3 mb-2">
+            <Shield className="h-8 w-8 text-indigo-500" />
+            <h1 className="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
+              PRISM·EDGE
+            </h1>
+          </div>
+          <p className="text-slate-300 font-medium text-sm max-w-2xl tracking-wide uppercase">
+            Every employee. Every signal. One risk score.
+          </p>
         </div>
-        <p className="text-slate-300 font-medium text-sm max-w-2xl tracking-wide uppercase">
-          Every employee. Every signal. One risk score.
-        </p>
+        
+        <button 
+          onClick={() => setShowSettings(true)}
+          className="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-300 hover:text-white shadow-md shadow-black/20"
+        >
+          <Settings className="h-4 w-4 text-indigo-400" />
+          <span>Configure AI</span>
+        </button>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -63,6 +75,8 @@ export default function Dashboard() {
           <AlertFeed />
         </div>
       </div>
+
+      {showSettings && <SettingsModal onClose={() => setShowSettings(false)} />}
     </div>
   );
 }

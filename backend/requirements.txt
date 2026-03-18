@@ -5,3 +5,4 @@ pandas
 numpy
 websockets
 psutil
+requests
