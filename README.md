@@ -1,4 +1,6 @@
-# Sentinel AI: Insider Threat Detection Platform
+# PRISM·EDGE: Insider Threat Detection Platform
+
+> *Every employee. Every signal. One risk score.*
 
 An unsupervised Machine Learning platform designed to detect anomalous insider threats from system logs in real time. It uses a dual-engine ensemble of **Isolation Forest** and **DBSCAN** to eliminate the need for labeled training data, making it deployable in diverse enterprise environments instantly.
 

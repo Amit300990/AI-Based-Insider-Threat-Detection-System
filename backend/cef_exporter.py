@@ -12,10 +12,10 @@ cef_logger.addHandler(file_handler)
 def log_to_cef(anomaly_log):
     """
     Format: CEF:Version|Device Vendor|Device Product|Device Version|Signature ID|Name|Severity|Extension
-    Example: CEF:0|SentinelAI|ML-Engine|1.0|100|Anomaly Detected|8|src=192.168.1.1 msg=Data Exfil
+    Example: CEF:0|PRISM_EDGE|ML-Engine|1.0|100|Anomaly Detected|8|src=192.168.1.1 msg=Data Exfil
     """
     version = "CEF:0"
-    vendor = "SentinelAI"
+    vendor = "PRISM_EDGE"
     product = "ML-Engine"
     p_version = "1.0"
     sig_id = "100"

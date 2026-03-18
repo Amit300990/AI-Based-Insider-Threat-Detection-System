@@ -9,11 +9,11 @@ export default function Dashboard() {
         <div className="flex items-center space-x-3 mb-2">
           <Shield className="h-8 w-8 text-indigo-500" />
           <h1 className="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400">
-            Sentinel AI
+            PRISM·EDGE
           </h1>
         </div>
-        <p className="text-slate-400 text-sm max-w-2xl">
-          Real-time unsupervised threat detection using Isolation Forest and DBSCAN ensemble.
+        <p className="text-slate-300 font-medium text-sm max-w-2xl tracking-wide uppercase">
+          Every employee. Every signal. One risk score.
         </p>
       </header>
 
